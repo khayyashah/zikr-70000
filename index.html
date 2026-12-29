@@ -1,113 +1,103 @@
 <!doctype html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>70,000 Dhikr Counter</title>
-  <style>
-    :root { --green:#087b52; --gold:#c69b38; --ink:#17372d; --paper:#f7f3e8; }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; min-height:100vh; color:var(--ink);
-      font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Segoe UI",Tahoma,sans-serif;
-      background:radial-gradient(circle at top,#fff 0,#f2ecd9 70%,#e7dec4 100%);
-    }
-    .shell { width:min(1100px,94vw); margin:auto; padding:24px 0 40px; text-align:center; }
-    .bismillah { margin:10px 0 2px; color:#695d42; font-family:serif; font-size:20px; direction:ltr; }
-    h1 { margin:12px 0 4px; font-size:clamp(24px,4vw,42px); line-height:1.7; }
-    .counter { direction:ltr; display:flex; justify-content:center; gap:12px; margin:18px auto 20px; }
-    .countbox { min-width:170px; padding:10px 16px 6px; border:1px solid #d7c99f; border-radius:14px; background:#fffdf7; box-shadow:0 8px 25px #7f70451a; }
-    .countbox strong { display:block; color:var(--green); font-family:Georgia,serif; font-size:38px; }
-    .countbox span { color:#766e58; font-size:14px; }
-    .progress { direction:ltr; height:12px; max-width:700px; margin:0 auto 18px; border-radius:999px; overflow:hidden; background:#ddd5bd; }
-    .progress i { display:block; width:0; height:100%; background:linear-gradient(90deg,#139c69,var(--gold)); transition:width .25s; }
-    .grid { direction:ltr; display:grid; grid-template-columns:repeat(14,1fr); gap:7px; margin:20px auto; }
-    .box {
-      aspect-ratio:1; min-width:0; border:1px solid #bfb38f; border-radius:8px;
-      background:#fffef9; cursor:pointer; transition:.15s; box-shadow:0 2px 5px #5c50301a;
-    }
-    .box:hover { transform:translateY(-2px); border-color:var(--green); }
-    .box.done { background:linear-gradient(145deg,#14845a,#096b49); border-color:#07543b; box-shadow:inset 0 0 0 2px #ffffff80; }
-    .box.done::after { content:"✓"; color:white; font-size:22px; }
-    .note { direction:rtl; margin:8px 0 18px; color:#635b48; }
-    .actions { direction:ltr; display:flex; justify-content:center; gap:10px; }
-    button { border:0; border-radius:999px; padding:10px 18px; font-weight:700; cursor:pointer; }
-    #completeBtn { background:var(--green); color:white; }
-    #resetBtn { background:#eee7d3; color:#675d46; }
-    footer { direction:ltr; margin-top:24px; padding-top:14px; border-top:1px solid #d8cfb3; color:#81785f; font-size:12px; }
-    @media (max-width:760px) { .grid{grid-template-columns:repeat(10,1fr)} .countbox{min-width:140px} }
-    @media (max-width:460px) { .grid{grid-template-columns:repeat(7,1fr);gap:5px}.countbox{min-width:125px}.countbox strong{font-size:30px} }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f7eee9">
+<title>My Monthly Salah Tracker | Raah-e-Jannah</title>
+<meta name="description" content="A personal monthly Salah tracker by Raah-e-Jannah.">
+<meta name="author" content="Raah-e-Jannah">
+<style>
+:root{--ink:#594b4b;--rose:#c58f91;--line:#e8d8d3;--paper:#fffaf7;--soft:#f7eee9}
+*{box-sizing:border-box}
+body{margin:0;padding:18px 12px 30px;background:linear-gradient(145deg,#f8efeb,#f4e8e5);font-family:system-ui,-apple-system,sans-serif;color:var(--ink)}
+.wrap{max-width:900px;margin:auto;background:var(--paper);border:1px solid #eadbd6;border-radius:22px;padding:18px 12px 22px;box-shadow:0 8px 28px #795e5e12}
+header{text-align:center;padding:5px 4px 16px}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(25px,6vw,38px);margin:5px 0;color:#9d7075}
+.sub{font-size:13px;color:#8e7776;margin:0 0 14px}
+.monthrow{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+input[type=month]{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;background:white}
+.toolbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 13px;color:var(--ink)}
+button.active{background:#9d7075;color:white;border-color:#9d7075}
+.hint{text-align:center;font-size:12px;color:#8b7775;margin:0 0 12px;line-height:1.5}
+.gridwrap{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:610px;table-layout:fixed}
+th,td{border:1px solid var(--line);text-align:center;padding:0;height:39px;font-size:12px}
+th{background:#f5e9e6;color:#755d5e;font-weight:600}
+th:first-child,td:first-child{position:sticky;left:0;background:#fbf1ee;z-index:2;width:82px;font-weight:650}
+td:first-child{text-align:left;padding-left:9px}
+td.daycell{background:#fff}
+.cell{display:flex;align-items:center;justify-content:center;width:100%;height:38px;cursor:pointer;touch-action:manipulation}
+.cell input{appearance:none;width:21px;height:21px;border:1.5px solid #d7bfc0;border-radius:6px;background:#fff;margin:0;display:grid;place-items:center}
+.cell input:checked{background:#a87980;border-color:#a87980}
+.cell input:checked:after{content:"✓";font-size:15px;color:white;font-weight:700;line-height:1}
+#drawLayer{position:absolute;inset:0;width:100%;height:100%;z-index:5;touch-action:none;pointer-events:none}
+.gridwrap.drawing #drawLayer{pointer-events:auto;cursor:crosshair}
+.legend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:13px 0 5px;font-size:12px;color:#866f6e}
+.footer{text-align:center;font:italic 14px Georgia,serif;color:#9d7075;margin-top:18px}
+.small{font-size:11px;color:#9a8583;text-align:center;margin-top:10px}
+.brand{display:inline-block;margin:0 auto 9px;padding:5px 13px;border:1px solid #e8d8d3;border-radius:999px;color:#9d7075;font-size:11px;letter-spacing:1.3px;font-weight:700}
+.copyright{font-size:10px;line-height:1.6;color:#a28e8b;text-align:center;margin:13px auto 0;max-width:620px}
+.copyright strong{color:#8f6b70}
+@media(max-width:480px){body{padding:10px 7px}.wrap{padding:15px 8px 18px}.toolbar button{padding:8px 10px;font-size:13px}}
+</style>
 </head>
 <body>
-  <main class="shell">
-    <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-    <h1>لَا إِلٰهَ إِلَّا ٱللّٰهُ مُحَمَّدٌ رَّسُولُ ٱللّٰهِ</h1>
-
-    <div class="counter">
-      <div class="countbox"><strong id="done">0</strong><span>پڑا گیا</span></div>
-      <div class="countbox"><strong id="remaining">70,000</strong><span>باقی</span></div>
-    </div>
-    <div class="progress"><i id="progress"></i></div>
-
-    <p class="note">ایک خانہ = 100 مرتبہ۔ سو بار پڑھ کر خانہ پر ٹک لگائیں۔</p>
-    <div class="grid" id="grid" aria-label="Dhikr progress boxes"></div>
-
-    <div class="actions">
-      <button id="resetBtn" type="button">Reset</button>
-      <button id="completeBtn" type="button">ایک خانہ مکمل کریں</button>
-    </div>
-    <footer>© 2026 Armish Iftikhar — جملہ حقوق محفوظ ہیں</footer>
-  </main>
-
-  <script>
-    const TOTAL = 70000, BOXES = 700, STEP = TOTAL / BOXES;
-    const grid = document.getElementById('grid');
-    const key = 'dhikr-counter-70000-v1';
-    let completed = Number(localStorage.getItem(key) || 0);
-    completed = Number.isFinite(completed) ? Math.min(BOXES, Math.max(0, completed)) : 0;
-
-    for (let i = 0; i < BOXES; i++) {
-      const box = document.createElement('button');
-      box.type = 'button';
-      box.className = 'box';
-      box.setAttribute('aria-label', `Box ${i + 1}: 100 dhikr`);
-      box.addEventListener('click', () => {
-        const isDone = i < completed;
-        if (isDone) {
-          for (let j = completed - 1; j >= i; j--) {} // keep adjacent progress unambiguous
-          completed = i;
-        } else {
-          if (i === completed) completed = i + 1;
-        }
-        save();
-      });
-      grid.appendChild(box);
-    }
-
-    function save() {
-      localStorage.setItem(key, completed);
-      render();
-    }
-
-    function render() {
-      const count = completed * STEP;
-      document.getElementById('done').textContent = count.toLocaleString('en-US');
-      document.getElementById('remaining').textContent = (TOTAL - count).toLocaleString('en-US');
-      document.getElementById('progress').style.width = `${completed / BOXES * 100}%`;
-      [...grid.children].forEach((box, i) => {
-        box.classList.toggle('done', i < completed);
-        box.setAttribute('aria-pressed', i < completed ? 'true' : 'false');
-      });
-    }
-
-    document.getElementById('completeBtn').addEventListener('click', () => {
-      completed = Math.min(BOXES, completed + 1); save();
-    });
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      if (confirm('تمام شمار دوبارہ صفر کرنا ہے؟')) { completed = 0; save(); }
-    });
-    render();
-  </script>
-</body>
-</html>
+<div class="wrap">
+<header>
+<div class="brand">RAAH-E-JANNAH</div>
+<h1>My Monthly Salah Tracker</h1>
+<p class="sub">My daily connection with Allah ♡</p>
+<div class="monthrow"><label for="month">Month:</label><input id="month" type="month"></div>
+</header>
+<div class="toolbar">
+<button id="tickMode" class="active" type="button">✓ Touch to tick</button>
+<button id="drawMode" type="button">✎ Draw with finger</button>
+<button id="undo" type="button">Undo drawing</button>
+<button id="clear" type="button">Clear drawings</button>
+</div>
+<p class="hint" id="hint">Tap any small box to add or remove a tick. Your ticks save automatically on this device.</p>
+<div class="gridwrap" id="gridwrap">
+<table id="tracker"><thead><tr id="head"><th>Prayer</th></tr></thead><tbody id="body"></tbody></table>
+<canvas id="drawLayer"></canvas>
+</div>
+<div class="legend"><span>♡ Fajr</span><span>♡ Zuhr</span><span>♡ Asr</span><span>♡ Maghrib</span><span>♡ Isha</span></div>
+<div class="footer">Small steps, consistent prayers, beautiful days.</div>
+<p class="small">Your tracker is saved in this browser on this phone. Use the same browser to see your saved marks.</p>
+<p class="copyright"><strong>© 2026 Raah-e-Jannah. All Rights Reserved.</strong><br>This digital tracker is an original creation of Raah-e-Jannah. Please do not reproduce, redistribute, resell, or claim ownership without written permission.</p>
+</div>
+<script>
+const prayers=["Fajr","Zuhr","Asr","Maghrib","Isha"];
+const month=document.getElementById('month'), head=document.getElementById('head'), body=document.getElementById('body');
+const wrap=document.getElementById('gridwrap'), canvas=document.getElementById('drawLayer'), ctx=canvas.getContext('2d');
+const tickMode=document.getElementById('tickMode'), drawMode=document.getElementById('drawMode');
+let mode='tick', strokes=[], current=null, activeKey='';
+const now=new Date(); month.value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+function key(){return 'salah-tracker-'+month.value}
+function load(){try{return JSON.parse(localStorage.getItem(key())||'{}')}catch(e){return {}}}
+function save(data){localStorage.setItem(key(),JSON.stringify(data))}
+function build(){
+ activeKey=key(); const [y,m]=month.value.split('-').map(Number); const days=new Date(y,m,0).getDate();
+ head.innerHTML='<th>Prayer</th>'; for(let d=1;d<=days;d++){let th=document.createElement('th');th.textContent=d;head.appendChild(th)}
+ body.innerHTML=''; const data=load();
+ prayers.forEach(p=>{let tr=document.createElement('tr');let label=document.createElement('td');label.textContent=p;tr.appendChild(label);
+ for(let d=1;d<=days;d++){let td=document.createElement('td');td.className='daycell';let lab=document.createElement('label');lab.className='cell';let cb=document.createElement('input');cb.type='checkbox';cb.checked=!!data[p+'-'+d];cb.setAttribute('aria-label',p+' day '+d);
+ cb.addEventListener('change',()=>{let fresh=load();fresh[p+'-'+d]=cb.checked;save(fresh)});lab.appendChild(cb);td.appendChild(lab);tr.appendChild(td)}body.appendChild(tr)});
+ strokes=JSON.parse(localStorage.getItem(key()+'-draw')||'[]'); resizeCanvas(); redraw();
+}
+function resizeCanvas(){let r=wrap.getBoundingClientRect(), dpr=window.devicePixelRatio||1;canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);canvas.style.width=r.width+'px';canvas.style.height=r.height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);redraw()}
+function redraw(){let r=wrap.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);ctx.lineCap='round';ctx.lineJoin='round';for(const s of strokes){ctx.strokeStyle=s.color||'#a66f78';ctx.lineWidth=s.width||3;ctx.beginPath();s.points.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)});ctx.stroke()}}
+function setMode(m){mode=m;tickMode.classList.toggle('active',m==='tick');drawMode.classList.toggle('active',m==='draw');wrap.classList.toggle('drawing',m==='draw');document.getElementById('hint').textContent=m==='tick'?'Tap any small box to add or remove a tick. Your ticks save automatically on this device.':'Draw a tick, circle or note with your finger anywhere on the tracker. Switch back to Touch to tick when finished.'}
+tickMode.onclick=()=>setMode('tick');drawMode.onclick=()=>setMode('draw');
+function pos(e){let r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener('pointerdown',e=>{if(mode!=='draw')return;e.preventDefault();canvas.setPointerCapture(e.pointerId);current={color:'#a66f78',width:3,points:[pos(e)]};strokes.push(current);redraw()});
+canvas.addEventListener('pointermove',e=>{if(!current||mode!=='draw')return;e.preventDefault();current.points.push(pos(e));redraw()});
+function finish(){if(current){localStorage.setItem(key()+'-draw',JSON.stringify(strokes));current=null}}
+canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);
+document.getElementById('undo').onclick=()=>{strokes.pop();localStorage.setItem(key()+'-draw',JSON.stringify(strokes));redraw()};
+document.getElementById('clear').onclick=()=>{if(confirm('Remove all finger drawings for this month?')){strokes=[];localStorage.removeItem(key()+'-draw');redraw()}};
+month.addEventListener('change',build);window.addEventListener('resize',resizeCanvas);
+build();
+</script>
+</body></html>
